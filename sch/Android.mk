@@ -4,6 +4,8 @@ ifneq ($(TARGET_BOARD_PLATFORM),qssi)
 RMNET_SCH_DLKM_PLATFORMS_LIST := taro
 RMNET_SCH_DLKM_PLATFORMS_LIST += kalama
 
+$(BOARD_COMMON_DIR) ?= device/qcom/common
+
 ifeq ($(call is-board-platform-in-list, $(RMNET_SCH_DLKM_PLATFORMS_LIST)),true)
 LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
@@ -13,7 +15,7 @@ LOCAL_MODULE_PATH := $(KERNEL_MODULES_OUT)
 LOCAL_MODULE := rmnet_sch.ko
 LOCAL_SRC_FILES := $(wildcard $(LOCAL_PATH)/**/*) $(wildcard $(LOCAL_PATH)/*)
 
-DLKM_DIR := $(TOP)/device/qcom/common/dlkm
+DLKM_DIR := $(TOP)/$(BOARD_COMMON_DIR)/dlkm
 
 include $(DLKM_DIR)/Build_external_kernelmodule.mk
 
