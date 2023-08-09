@@ -3,6 +3,7 @@ ifneq ($(TARGET_BOARD_PLATFORM),qssi)
 
 RMNET_PERF_DLKM_PLATFORMS_LIST := taro
 RMNET_PERF_DLKM_PLATFORMS_LIST += kalama
+RMNET_PERF_DLKM_PLATFORMS_LIST += crow
 
 $(BOARD_OPENSOURCE_DIR) ?= vendor/qcom/opensource
 $(BOARD_COMMON_DIR) ?= device/qcom/common
