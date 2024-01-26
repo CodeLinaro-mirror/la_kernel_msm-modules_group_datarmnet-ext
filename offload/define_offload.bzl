@@ -24,11 +24,11 @@ def define_offload(target, variant):
             "rmnet_offload_udp.c",
             "rmnet_offload_udp.h",
         ],
-        kernel_build = "//msm-kernel:{}".format(kernel_build_variant),
+        kernel_build = "//private/google-modules/soc/msm:msm_kernel_build",
         deps = [
-            "//msm-kernel:all_headers",
-            "//vendor/qcom/opensource/monaco/datarmnet:{}_rmnet_core".format(kernel_build_variant),
-            "//vendor/qcom/opensource/monaco/datarmnet:rmnet_core_headers",
+            "//private/msm-google:all_headers",
+            "//private/msm-google-modules/datarmnet:{}_rmnet_core".format(kernel_build_variant),
+            "//private/msm-google-modules/datarmnet:rmnet_core_headers",
         ],
         copts = ["-Wno-misleading-indentation"],
     )
